@@ -246,6 +246,13 @@ footer p{font-weight:500;color:#fffe}
 .job li:before{content:counter(task,decimal-leading-zero);position:absolute;left:0;top:0;color:var(--accent);font:800 24px/1.2 var(--display);letter-spacing:-.035em}
 .job h4{font:750 24px/1.2 var(--display);letter-spacing:-.03em;margin-bottom:.32em}
 .job li p{font-size:18px;line-height:1.6;color:var(--muted);text-wrap:pretty}
+.job .has-preview{display:grid;grid-template-columns:minmax(0,1fr) 30%;column-gap:18px;align-content:start}
+.has-preview img{grid-area:1/2/3/3;align-self:center;width:100%;border-radius:10px}
+.has-preview a:after{content:"";position:absolute;inset:0;z-index:1}
+@media(max-width:639px),(min-width:768px) and (max-width:1023px){
+  .job .has-preview{display:block}
+  .has-preview img{margin-top:16px}
+}
 .job h4 a,.work-link{display:inline-flex;align-items:center;gap:.4em}
 .job h4 svg,.work-link svg{width:.8em;color:var(--accent);transition:transform .24s var(--ease)}
 .job a:hover{color:var(--accent)}

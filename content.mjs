@@ -48,13 +48,18 @@ export const projects = [
   {
     slug: 'krystra-music', name: 'Krystra Music', type: 'Android app & website', year: '2026', role: 'Design & development',
     url: music, source: repository, sourceLabel: 'Website repository',
-    image: 'krystra', alt: 'Krystra Music homepage showing three Android player screens',
+    image: 'krystra', imageVersion: 'violet', alt: 'Krystra Music homepage with the transparent wordmark and violet controls beside the Android player and synced lyrics.',
+    detail: {
+      image: 'krystra-appearance',
+      alt: 'Krystra Violet selected alongside Pink, Rose Pulse, Glass Cyan and Warm Vinyl, with a live lyric card preview.'
+    },
     summary: 'An Android music player for streaming and local files, with synced lyrics, spatial audio and a seven-band equalizer.',
     tags: ['Android', 'React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vercel'],
     problem: 'A music player is hard to judge from a feature list. I wanted listeners to see how Krystra handles their library, hear its effects and find the right build for their phone before installing anything.',
     decisions: [
       'I put playback controls and synced lyrics front and center, so listeners can see how the same song moves between the player, queue and lyrics screens.',
       'I grouped the Android screenshots by task. Someone looking for a home screen widget can skip straight to widgets and compare layouts in the gallery.',
+      'I made Krystra Violet the default accent. Visitors can switch to Pink or three other colors and see the change on the lyric card and across the website.',
       'I added a browser sound studio so listeners can hear the audio effects before installing the app.',
       'I gave each Android build its own file size and verification details, with a universal option for people who don’t know their phone’s architecture.'
     ],
@@ -63,7 +68,7 @@ export const projects = [
   ...roms,
   {
     slug: 'sound-studio', name: 'Sound Studio', type: 'Krystra Music · Interactive demo', year: '2026', role: 'Web audio & interaction',
-    url: music, demo: 'Sound Studio', source: repository, image: 'sound-studio', alt: 'Sound Studio with a circular stereo radar and three audio controls',
+    url: music, demo: 'Sound Studio', source: repository, image: 'sound-studio', imageVersion: 'violet', alt: 'Krystra Music Sound Studio with a violet stereo radar and controls for rotation speed, spatial depth and reverb.',
     summary: 'A browser demo where you can move sound around your headphones, adjust reverb and tune seven frequency bands.',
     tags: ['Web Audio API', 'TypeScript', 'React', 'StereoPannerNode', 'BiquadFilterNode'],
     problem: 'What does 8D audio actually sound like? Describing a moving stereo field gets technical quickly. I wanted someone wearing headphones to be able to figure it out with one gesture.',

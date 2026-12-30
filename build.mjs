@@ -81,11 +81,12 @@ const loader = `<div id="intro" aria-hidden="true">
 </div>`;
 const filters = [['all','All projects'],['krystra','Krystra Music'],...Object.entries(devices)];
 const matches = (project,filter) => filter==='all' || (project.devices || ['krystra']).includes(filter);
+const projectImage = project => '/assets/'+project.image+'.webp'+(project.imageVersion ? '?v='+project.imageVersion : '');
 const rows = projects.map(project=>`<li class="reveal" data-project="${(project.devices||['krystra']).join(' ')}">
   <a class="project" href="${route(project.slug)}">
     <h3>${esc(project.name)}${arrow}${underline.replace('<svg ','<svg preserveAspectRatio="none" ')}</h3>
     <div class="description">${project.rom?`<span>${project.devices.map(id=>devices[id]).join(' · ')}</span>`:''}<p>${esc(project.summary)}</p></div>
-    <img fetchpriority="low" decoding="async" width="1600" height="900" src="/assets/${project.image}.webp" alt="${esc(project.alt)}">
+    <img fetchpriority="low" decoding="async" width="1600" height="900" src="${projectImage(project)}" alt="${esc(project.alt)}">
   </a>
 </li>`).join('');
 const hero = `<section class="hero pad" aria-label="Introduction">
@@ -111,6 +112,11 @@ const catalogue = `<section id="projects" class="pad">
 </section>`;
 const headset = svg('<path d="M3 14v-2a9 9 0 1 1 18 0v4a5 5 0 0 1-5 5h-4"/><rect x="2.5" y="11" width="5" height="7" rx="2"/><rect x="16.5" y="11" width="5" height="7" rx="2"/>');
 const phone = svg('<rect x="5" y="1.8" width="14" height="20.4" rx="3.5"/><path d="M10 5h4M11 19h2M9 10l-2 2 2 2m6-4 2 2-2 2"/>');
+const highlights = p.highlights.map(([title,body,slug])=>{
+  const project = projects.find(item=>item.slug===slug);
+  const preview = project ? `<img loading="lazy" decoding="async" width="1600" height="900" src="${projectImage(project)}" alt="${esc(project.alt)}">` : '';
+  return `<li class="reveal${preview?' has-preview':''}"><h4><a href="${route(slug)}">${esc(title)} ${arrow}</a></h4><p>${esc(body)}</p>${preview}</li>`;
+}).join('');
 const work = `<section class="pad" id="projects" aria-labelledby="work-heading">
   <div class="wrap">
     <h2 class="reveal" id="work-heading">My work</h2>
@@ -130,7 +136,7 @@ const work = `<section class="pad" id="projects" aria-labelledby="work-heading">
           <p class="role">Independent projects</p>
           <p class="dates">Apps, custom ROMs and web demos</p>
         </div>
-        <ol>${p.highlights.map(([title,body,slug])=>`<li class="reveal"><h4><a href="${route(slug)}">${esc(title)} ${arrow}</a></h4><p>${esc(body)}</p></li>`).join('')}</ol>
+        <ol>${highlights}</ol>
         <a class="work-link" href="/work/">Browse all Android projects ${arrow}</a>
       </section>
     </div>
@@ -174,9 +180,10 @@ writeFileSync('docs/work/index.html',`${head('Android projects | '+p.name,'Brows
 
 for (const [index, project] of projects.entries()) {
   const next = projects[(index+1)%projects.length];
-  const image = '/assets/'+project.image+'.webp';
+  const image = projectImage(project);
   const isRom = project.rom;
   const linkAttrs = external;
+  const detail = project.detail ? `<a class="case-image" href="/assets/${project.detail.image}.webp"><img loading="lazy" decoding="async" width="1600" height="900" src="/assets/${project.detail.image}.webp" alt="${esc(project.detail.alt)}"></a>` : '';
   const pageSummary = isRom ? 'My '+project.name+' builds for '+labels(project.devices)+'. '+project.summary : project.summary;
   const html = `${head(project.name+' | '+p.name,pageSummary,route(project.slug),image)}
   </head><body id="home" class="case">${header}
@@ -201,7 +208,7 @@ for (const [index, project] of projects.entries()) {
       <article>
         ${isRom ? `<div class="reveal"><h2>My ${project.devices.length===1?'build':'builds'}</h2><p>${esc(project.contribution)}</p></div>`:''}
         <div class="reveal"><h2>${isRom?'About '+esc(project.name):'Context &amp; Problem'}</h2><p>${esc(project.problem)}</p></div>
-        <div class="reveal"><h2>${isRom?'ROM features':'Key Technical Decisions'}</h2><ol>${project.decisions.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+        <div class="reveal"><h2>${isRom?'ROM features':'Key Technical Decisions'}</h2><ol>${project.decisions.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${detail}</div>
         ${isRom ? `<a class="all-roms" href="/work/android-roms/">Explore all custom ROMs ${arrow}</a>` : `<div class="reveal"><h2>Outcome</h2><p>${esc(project.outcome)}</p></div>`}
       </article>
     </div>
