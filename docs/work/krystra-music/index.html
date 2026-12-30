@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krystra Music | Akhand Pratap Singh</title>
+<meta name="description" content="An Android music player for streaming and local files, with synced lyrics, spatial audio and a seven-band equalizer.">
+<meta name="author" content="Akhand Pratap Singh">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="canonical" href="https://akhandxsingh.github.io/work/krystra-music/">
+<meta property="og:title" content="Krystra Music | Akhand Pratap Singh">
+<meta property="og:type" content="website">
+<meta property="og:description" content="An Android music player for streaming and local files, with synced lyrics, spatial audio and a seven-band equalizer.">
+<meta property="og:url" content="https://akhandxsingh.github.io/work/krystra-music/">
+<meta property="og:image" content="https://akhandxsingh.github.io/assets/krystra.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+try {
+ const root=document.documentElement;
+ if(localStorage.getItem('portfolio-theme')==='dark') root.dataset.theme='dark';
+ if(location.pathname==='/' && !location.hash && !sessionStorage.getItem('intro-played') && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+   root.classList.add('loading');
+   setTimeout(()=>root.classList.remove('loading'),2700);
+ }
+} catch {}
+</script>
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/app.js"></script>
+  </head><body id="home" class="case"><a class="skip" href="#main">Skip to content</a>
+<header class="mast pad">
+  <div class="wrap toolbar">
+    <a class="name" href="/#home">Akhand Pratap Singh</a>
+    <div class="controls">
+      <button id="theme" type="button" aria-label="Switch to dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13A9 9 0 0 1 11 3.2a9 9 0 1 0 9.8 9.8Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="grid-btn" id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+    </div>
+  </div>
+</header>
+<dialog id="menu" aria-label="Navigation">
+  <div class="menu-head"><strong>Akhand</strong><button class="grid-btn close-menu" aria-label="Close menu" autofocus><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button></div>
+  <nav aria-label="Sections">
+    <a href="/#home">Home</a><a href="/#projects">Work</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+    <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 18 12-12M6 6h12v12"/></svg></a>
+  </nav>
+  <div class="quick-links"><a href="mailto:vasuriya950@gmail.com">Email</a><a href="https://github.com/AkhandXSingh" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://krystra-music-site.vercel.app/" target="_blank" rel="noopener noreferrer">Krystra Music</a></div>
+</dialog>
+  <main id="main" class="pad">
+    <div class="wrap">
+      <div class="case-nav"><a href="/#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Back</a><span>1 of 12</span></div>
+      <section class="overview">
+        <p class="eyebrow">Android app &amp; website · 2026</p>
+        <h1><a href="https://krystra-music-site.vercel.app/" target="_blank" rel="noopener noreferrer"><span>Krystra Music</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 18 12-12M6 6h12v12"/></svg></a></h1>
+        <p class="summary">An Android music player for streaming and local files, with synced lyrics, spatial audio and a seven-band equalizer.</p>
+
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Design &amp; development</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Source</dt><dd><a href="https://github.com/AkhandXSingh/krystra-music-site" target="_blank" rel="noopener noreferrer">Website repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 18 12-12M6 6h12v12"/></svg></a></dd></div>
+        </dl>
+        <p class="muted">Tech Stack</p>
+        <ul class="tags"><li>Android</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li><li>Vercel</li></ul>
+      </section>
+      <a class="case-image" href="https://krystra-music-site.vercel.app/" target="_blank" rel="noopener noreferrer"><img fetchpriority="high" width="1600" height="900" src="/assets/krystra.webp" alt="Krystra Music homepage showing three Android player screens"></a>
+
+      <article>
+
+        <div class="reveal"><h2>Context &amp; Problem</h2><p>A music player is hard to judge from a feature list. I wanted listeners to see how Krystra handles their library, hear its effects and find the right build for their phone before installing anything.</p></div>
+        <div class="reveal"><h2>Key Technical Decisions</h2><ol><li>I put playback controls and synced lyrics front and center, so listeners can see how the same song moves between the player, queue and lyrics screens.</li><li>I grouped the Android screenshots by task. Someone looking for a home screen widget can skip straight to widgets and compare layouts in the gallery.</li><li>I added a browser sound studio and a live theme preview so people can try the parts of the app that a screenshot can’t explain.</li><li>I gave each Android build its own file size and verification details, with a universal option for people who don’t know their phone’s architecture.</li></ol></div>
+        <div class="reveal"><h2>Outcome</h2><p>Visitors can browse the Android interface, listen to the audio demo and compare builds from one page.</p></div>
+      </article>
+    </div>
+  </main>
+  <footer class="pad red next"><div class="wrap">
+    <a href="/work/evolution-x/">Next Project<strong>Evolution X <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 18 12-12M6 6h12v12"/></svg></strong></a>
+    <a href="/#projects">Back to All Work</a>
+  </div></footer><a class="to-top" href="#home" aria-label="Back to top"><svg viewBox="0 0 30 52" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 48c-2-7 2-12 0-19S14 14 15 4M4 17 15 3c3 5 8 9 10 14" stroke-width="3.5"/></svg></a>
+<canvas id="trail" aria-hidden="true"></canvas>
+</body></html>
