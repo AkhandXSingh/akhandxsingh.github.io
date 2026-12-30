@@ -9,6 +9,7 @@ const labels = ids => ids.map(deviceLabel).join(' and ');
 const experience = p.experience;
 const firstName = p.name.split(' ')[0];
 const profile = p.links.find(([label])=>label==='GitHub')[1];
+const profiles = p.links.filter(([,url])=>url.startsWith('https://'));
 const resume = '/resume.pdf';
 const external = 'target="_blank" rel="noopener noreferrer"';
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -17,7 +18,14 @@ const arrow = svg('<path d="m6 18 12-12M6 6h12v12"/>');
 const underline = svg('<path pathLength="1" d="M3 18Q85 -1 247 13Q168 24 14 20" stroke-width="3.3"/>','0 0 250 24');
 const contactLink = p.email ? `<a href="mailto:${p.email}">Email</a>` : '<a href="/#contact">Contact</a>';
 const resumeLink = `<a href="${resume}" ${external}>Resume</a>`;
-const socials = p.links.map(([label,url])=>`<a href="${esc(url)}" ${external}>${esc(label)}</a>`).join('');
+const instagramIcon = svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>');
+const socials = p.links.map(([label,url])=>{
+  if(label==='Instagram') {
+    const handle = '@'+new URL(url).pathname.split('/')[1];
+    return `<a class="instagram" href="${esc(url)}" ${external} aria-label="Instagram ${esc(handle)}">${instagramIcon}${esc(handle)}</a>`;
+  }
+  return `<a href="${esc(url)}" ${external}>${esc(label)}</a>`;
+}).join('');
 const dots = Array.from({length:9},()=>'<i></i>').join('');
 const head = (title, description, path, preview='/assets/portfolio-share.jpg')=>`<!doctype html>
 <html lang="en"><head>
@@ -68,7 +76,7 @@ const header = `<a class="skip" href="#main">Skip to content</a>
     ${[['Home','home'],['Customer support','experience'],['Android work','android'],['About','about'],['Contact','contact']].map(([label,id])=>`<a href="/#${id}">${label}</a>`).join('')}
     <a href="${resume}" ${external}>Resume ${arrow}</a>
   </nav>
-  <div class="quick-links">${p.email?contactLink:''}<a href="${profile}" ${external}>GitHub</a><a href="/work/">Projects</a></div>
+  <div class="quick-links">${p.email?contactLink:''}<a href="/work/">Projects</a>${profiles.map(([label,url])=>`<a href="${esc(url)}" ${external}>${esc(label)}</a>`).join('')}</div>
 </dialog>`;
 const end = `<a class="to-top" href="#home" aria-label="Back to top">${svg('<path d="M14 48c-2-7 2-12 0-19S14 14 15 4M4 17 15 3c3 5 8 9 10 14" stroke-width="3.5"/>','0 0 30 52')}</a>
 <canvas id="trail" aria-hidden="true"></canvas>
@@ -166,9 +174,9 @@ mkdirSync('docs/work',{recursive:true});
 writeFileSync('docs/.nojekyll','');
 writeFileSync('docs/index.html',`${head(p.name+' | '+p.title,p.intro,'/')}
 <link rel="preload" href="/assets/akhand-avatar.webp" as="image">
-<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:p.name,url:site,jobTitle:p.roles,sameAs:[profile],image:site+'/assets/akhand.jpg'})}</script>
+<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:p.name,url:site,jobTitle:p.roles,sameAs:profiles.map(([,url])=>url),image:site+'/assets/akhand.jpg'})}</script>
 </head><body id="home">${loader}${header}<main id="main">${hero}${work}${about}${contact}</main>${end}`);
-writeFileSync('docs/work/index.html',`${head('Android projects | '+p.name,'Browse Krystra Music, interactive web demos and custom ROM builds for realme and Redmi phones.','/work/','/assets/roms.webp')}
+writeFileSync('docs/work/index.html',`${head('Android projects | '+p.name,'Browse Krystra Music, Sound Studio and custom ROM builds for realme and Redmi phones.','/work/','/assets/roms.webp')}
 </head><body id="home" class="archive">${header}<main id="main">${catalogue}${contact}</main>${end}`);
 
 for (const [index, project] of projects.entries()) {

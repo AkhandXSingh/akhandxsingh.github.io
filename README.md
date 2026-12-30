@@ -2,7 +2,7 @@
 
 [Portfolio](https://akhandxsingh.github.io/) · [Customer support](https://akhandxsingh.github.io/#experience) · [Android projects](https://akhandxsingh.github.io/work/) · [Custom ROM gallery](https://akhandxsingh.github.io/work/android-roms/)
 
-I worked as a Customer Support Executive at Niftel Communications and also served as Acting Team Leader. I build Android apps, audio demos and custom ROMs. The homepage highlights both areas of work. The Android project list can be filtered by phone or by Krystra Music.
+I worked as a Customer Support Executive and Team Leader at Niftel Communications. I build Android apps, audio demos and custom ROMs. The homepage highlights both areas of work. The Android project list can be filtered by phone or by Krystra Music.
 
 ## Android builds
 

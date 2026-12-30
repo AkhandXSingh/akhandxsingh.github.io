@@ -82,7 +82,8 @@ nav{display:grid;margin-left:22px}
 nav a{display:flex;align-items:center;gap:3px;padding:7px 0;font-size:30px;font-weight:700;letter-spacing:-.03em;transition:color .25s,transform .35s var(--ease)}
 nav a:hover,nav a:focus-visible{color:var(--accent);transform:translateX(10px)}
 nav a svg{width:21px;stroke-width:3}
-.quick-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:44px;color:var(--muted);font-weight:500}
+.quick-links{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin:32px 0 0 22px;color:var(--muted);font-weight:500}
+.quick-links a{justify-self:start;padding-block:4px}
 
 /* Introduction */
 .hero{position:relative;isolation:isolate;height:clamp(640px,100svh - var(--nav),960px);display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden;--title:64px;--title-top:48px}
@@ -165,6 +166,8 @@ nav a svg{width:21px;stroke-width:3}
 #contact p{font-size:24px;color:#fffd;margin-top:16px}
 .socials{display:flex;flex-wrap:wrap;gap:24px 64px;padding-top:24px;font-size:40px;font-weight:700}
 .socials a{display:flex;align-items:center;padding-block:8px}
+.socials .instagram{font-size:min(1em,7.1vw);letter-spacing:-.025em}
+.instagram svg{margin-right:.3em;stroke-width:1.9}
 .socials a:before{content:'';width:.35em;height:.35em;border-radius:50%;background:white;opacity:0;transform:translateX(-12px);transition:all .3s var(--ease)}
 .socials a:is(:hover,:focus-visible):before{opacity:1;transform:translateX(-8px)}
 footer{padding-bottom:64px}
@@ -234,13 +237,13 @@ footer p{font-weight:500;color:#fffe}
 .return-work{display:inline-block;font-weight:600;margin-bottom:40px}
 .return-work:hover{color:var(--accent)}
 .careers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(42px,6vw,96px);margin-top:52px}
-.job{display:grid;grid-row:span 6;grid-template-rows:subgrid;scroll-margin-top:32px}
+.job{display:grid;grid-row:span 5;grid-template-rows:subgrid;scroll-margin-top:32px}
 .job-intro{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);padding-block:28px 8px}
 .job h3{display:flex;align-items:center;gap:.35em;font-size:clamp(29px,3vw,44px);line-height:1.12;letter-spacing:-.04em}
 .job h3 svg{color:var(--accent);width:.95em;stroke-width:1.8}
 .job .role{font-size:clamp(19px,1.6vw,23px);font-weight:650;letter-spacing:-.03em;margin-block:16px 4px}
 .job .dates{color:var(--muted);font-weight:500;font-size:16px}
-.job ol{display:grid;grid-template-rows:subgrid;grid-row:span 4;counter-reset:task}
+.job ol{display:grid;grid-template-rows:subgrid;grid-row:span 3;counter-reset:task}
 .job li{position:relative;counter-increment:task;padding-left:48px}
 .job li:before{content:counter(task,decimal-leading-zero);position:absolute;left:0;top:0;color:var(--accent);font:800 24px/1.2 var(--display);letter-spacing:-.035em}
 .job h4{font:750 24px/1.2 var(--display);letter-spacing:-.03em;margin-bottom:.32em}

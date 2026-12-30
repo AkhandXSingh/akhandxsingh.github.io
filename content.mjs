@@ -10,13 +10,14 @@ export const person = {
   email: 'vasuriya950@gmail.com',
   links: [
     ['Résumé', '/resume.pdf'],
-    ['GitHub', 'https://github.com/AkhandXSingh']
+    ['GitHub', 'https://github.com/AkhandXSingh'],
+    ['Instagram', 'https://www.instagram.com/thakur_vasu_singh_/']
   ],
   headline: [['help', 'customers.'], ['build', 'Android apps.']],
   intro: 'I’m Akhand Pratap Singh, a Customer Support Executive and Full-Stack Android Engineer based in Lucknow, India.',
   statement: 'On a support call or in an app, I want people to know what to do next.',
   about: [
-    'At Niftel, that meant listening to the customer’s account of a problem, explaining the next step in plain language and following up when another team needed to get involved. I also served as acting team leader.',
+    'At Niftel Communications, I worked as a Customer Support Executive and Team Leader. I listened to customers, explained the next step in plain language and followed up when another team needed to get involved.',
     'With Krystra Music, I had a different version of the same problem. How do you explain spatial audio to someone who hasn’t tried it? I built a browser demo so people can put on headphones and move the sound around themselves.'
   ],
   stack: [
@@ -30,17 +31,15 @@ export const person = {
     role: 'Customer Support Executive',
     start: 'November 2025', end: 'June 2026',
     tasks: [
-      ['Acting Team Leader', 'I stepped in to lead the customer support team alongside my work as a Customer Support Executive.'],
+      ['Team Leader', 'I led the customer support team at Niftel alongside my work as a Customer Support Executive.'],
       ['Customer calls', 'I handled inbound and outbound calls, answered product questions and resolved complaints.'],
-      ['Issue tracking', 'I documented each customer’s concern, the action taken and any follow-up still needed.'],
       ['Team coordination', 'I worked with other departments on open cases and kept customers informed until resolution.']
     ]
   },
   highlights: [
     ['Krystra Music', 'I built an Android music player for streaming and offline listening, with synced lyrics and an equalizer.', 'krystra-music'],
     ['Custom Android ROMs', 'I built nine custom ROMs for the realme 3 Pro and four of those for the Redmi Note 10 Pro.', 'android-roms'],
-    ['Sound Studio', 'I made a browser demo that lets listeners move audio around their headphones and adjust the sound.', 'sound-studio'],
-    ['Font Lab', 'I built a live preview for trying fonts and colors on lyric cards and vertical stories.', 'font-lab']
+    ['Sound Studio', 'I made a browser demo that lets listeners move audio around their headphones and adjust the sound.', 'sound-studio']
   ],
   closing: 'Hiring for customer support or Android engineering? Let’s talk.'
 };
@@ -56,7 +55,7 @@ export const projects = [
     decisions: [
       'I put playback controls and synced lyrics front and center, so listeners can see how the same song moves between the player, queue and lyrics screens.',
       'I grouped the Android screenshots by task. Someone looking for a home screen widget can skip straight to widgets and compare layouts in the gallery.',
-      'I added a browser sound studio and a live theme preview so people can try the parts of the app that a screenshot can’t explain.',
+      'I added a browser sound studio so listeners can hear the audio effects before installing the app.',
       'I gave each Android build its own file size and verification details, with a universal option for people who don’t know their phone’s architecture.'
     ],
     outcome: 'Visitors can browse the Android interface, listen to the audio demo and compare builds from one page.'
@@ -75,19 +74,5 @@ export const projects = [
       'Seven filters run from 60 Hz to 14 kHz. Switching between the radar and the equalizer keeps the same audio source playing so changes are easy to hear.'
     ],
     outcome: 'A listener can switch between manual positioning, automatic rotation and EQ presets in one uninterrupted session.'
-  },
-  {
-    slug: 'font-lab', name: 'Font Lab', type: 'Krystra Music · Theme preview', year: '2026', role: 'Frontend & design',
-    url: music, demo: 'Customize', source: repository, image: 'appearance', alt: 'Live lyric card beside color, transparency and font controls',
-    summary: 'A live preview of Krystra’s fonts and colors on shareable lyric cards and vertical stories.',
-    tags: ['React', 'TypeScript', 'CSS variables', 'Tailwind CSS', 'Web fonts'],
-    problem: 'A font sample tells you very little about how a line of lyrics will fit on a phone. I wanted listeners to compare styles on the same lyric, at the size and shape they would actually share.',
-    decisions: [
-      'I used the same two lines of text for each preview. Changing the font makes the new letter shapes and line breaks immediately visible.',
-      'I added a switch between a landscape card and a vertical story, preserving the selected color and typeface when the proportions change.',
-      'Accent colors are shared across the page so visitors can see how the same choice looks on a button, an audio control and a lyric card.',
-      'A separate glass toggle switches the surfaces between translucent and solid while keeping the text and controls in place.'
-    ],
-    outcome: 'Visitors can compare seven typefaces, five color palettes and two sharing formats without leaving the preview.'
   }
 ];
