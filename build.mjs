@@ -18,14 +18,7 @@ const arrow = svg('<path d="m6 18 12-12M6 6h12v12"/>');
 const underline = svg('<path pathLength="1" d="M3 18Q85 -1 247 13Q168 24 14 20" stroke-width="3.3"/>','0 0 250 24');
 const contactLink = p.email ? `<a href="mailto:${p.email}">Email</a>` : '<a href="/#contact">Contact</a>';
 const resumeLink = `<a href="${resume}" ${external}>Resume</a>`;
-const instagramIcon = svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>');
-const socials = p.links.map(([label,url])=>{
-  if(label==='Instagram') {
-    const handle = '@'+new URL(url).pathname.split('/')[1];
-    return `<a class="instagram" href="${esc(url)}" ${external} aria-label="Instagram ${esc(handle)}">${instagramIcon}${esc(handle)}</a>`;
-  }
-  return `<a href="${esc(url)}" ${external}>${esc(label)}</a>`;
-}).join('');
+const socials = p.links.map(([label,url])=>`<a href="${esc(url)}" ${external}>${esc(label)}</a>`).join('');
 const dots = Array.from({length:9},()=>'<i></i>').join('');
 const head = (title, description, path, preview='/assets/portfolio-share.jpg')=>`<!doctype html>
 <html lang="en"><head>

@@ -166,8 +166,6 @@ nav a svg{width:21px;stroke-width:3}
 #contact p{font-size:24px;color:#fffd;margin-top:16px}
 .socials{display:flex;flex-wrap:wrap;gap:24px 64px;padding-top:24px;font-size:40px;font-weight:700}
 .socials a{display:flex;align-items:center;padding-block:8px}
-.socials .instagram{font-size:min(1em,7.1vw);letter-spacing:-.025em}
-.instagram svg{margin-right:.3em;stroke-width:1.9}
 .socials a:before{content:'';width:.35em;height:.35em;border-radius:50%;background:white;opacity:0;transform:translateX(-12px);transition:all .3s var(--ease)}
 .socials a:is(:hover,:focus-visible):before{opacity:1;transform:translateX(-8px)}
 footer{padding-bottom:64px}
