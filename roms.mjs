@@ -21,7 +21,7 @@ const entries = [
   },
   {
     slug: 'nusantara-os', name: 'Nusantara OS',
-    url: 'https://nusantararom.org/', org: 'NusantaraProject-ROM',
+    url: 'https://github.com/NusantaraProject-ROM', org: 'NusantaraProject-ROM', sourcePath: '/android_manifest',
     alt: 'Nusantara OS concept with a warm sunset over layers of terracotta mountains',
     summary: 'A lightweight Android build based on NusantaraProject, with a clean launcher and personal themes.',
     tags: ['AOSP', 'Launcher3', 'Themes', 'Device configuration'],
