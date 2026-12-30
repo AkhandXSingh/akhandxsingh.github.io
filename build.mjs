@@ -8,7 +8,7 @@ const deviceLabel = id => devices[id]+' ('+id+')';
 const labels = ids => ids.map(deviceLabel).join(' and ');
 const experience = p.experience;
 const firstName = p.name.split(' ')[0];
-const profile = p.links[0][1];
+const profile = p.links.find(([label])=>label==='GitHub')[1];
 const resume = '/resume.pdf';
 const external = 'target="_blank" rel="noopener noreferrer"';
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -19,7 +19,7 @@ const contactLink = p.email ? `<a href="mailto:${p.email}">Email</a>` : '<a href
 const resumeLink = `<a href="${resume}" ${external}>Resume</a>`;
 const socials = p.links.map(([label,url])=>`<a href="${esc(url)}" ${external}>${esc(label)}</a>`).join('');
 const dots = Array.from({length:9},()=>'<i></i>').join('');
-const head = (title, description, path, preview='/assets/social.jpg')=>`<!doctype html>
+const head = (title, description, path, preview='/assets/portfolio-share.jpg')=>`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,10 +65,10 @@ const header = `<a class="skip" href="#main">Skip to content</a>
 <dialog id="menu" aria-label="Navigation">
   <div class="menu-head"><strong>${firstName}</strong><button class="grid-btn close-menu" aria-label="Close menu" autofocus><span>${dots}</span></button></div>
   <nav aria-label="Sections">
-    ${[['Home','home'],['Work','projects'],['Experience','experience'],['About','about'],['Contact','contact']].map(([label,id])=>`<a href="/#${id}">${label}</a>`).join('')}
+    ${[['Home','home'],['Customer support','experience'],['Android work','android'],['About','about'],['Contact','contact']].map(([label,id])=>`<a href="/#${id}">${label}</a>`).join('')}
     <a href="${resume}" ${external}>Resume ${arrow}</a>
   </nav>
-  <div class="quick-links">${p.email?contactLink:''}${socials}</div>
+  <div class="quick-links">${p.email?contactLink:''}<a href="${profile}" ${external}>GitHub</a><a href="/work/">Projects</a></div>
 </dialog>`;
 const end = `<a class="to-top" href="#home" aria-label="Back to top">${svg('<path d="M14 48c-2-7 2-12 0-19S14 14 15 4M4 17 15 3c3 5 8 9 10 14" stroke-width="3.5"/>','0 0 30 52')}</a>
 <canvas id="trail" aria-hidden="true"></canvas>
@@ -78,7 +78,7 @@ const loader = `<div id="intro" aria-hidden="true">
   <div class="meter wrap"><p>${esc(p.title)}</p><b>0</b> <em>%</em></div>
   <div><span>Loading portfolio</span><span>Syncing</span></div>
 </div>`;
-const filters = [['all','All work'],['krystra','Krystra Music'],...Object.entries(devices)];
+const filters = [['all','All projects'],['krystra','Krystra Music'],...Object.entries(devices)];
 const matches = (project,filter) => filter==='all' || (project.devices || ['krystra']).includes(filter);
 const rows = projects.map(project=>`<li class="reveal" data-project="${(project.devices||['krystra']).join(' ')}">
   <a class="project" href="${route(project.slug)}">
@@ -88,17 +88,17 @@ const rows = projects.map(project=>`<li class="reveal" data-project="${(project.
   </a>
 </li>`).join('');
 const hero = `<section class="hero pad" aria-label="Introduction">
-  <h1><span class="line"><span>${esc(p.headline[0])}</span></span>
-    <span class="line"><span>${esc(p.headline[1])} <em>${p.headline[2]}${underline}</em> ${esc(p.headline[3])}</span></span></h1>
-  <div class="portrait-stage" aria-hidden="true"><div class="arch"></div><img fetchpriority="high" src="/assets/avatar.webp" alt="" width="1200" height="1200"></div>
+  <h1>${p.headline.map(([verb,subject])=>`<span class="line"><span>I <em>${esc(verb)}${underline}</em> ${esc(subject)}</span></span>`).join(' ')}</h1>
+  <div class="portrait-stage" aria-hidden="true"><div class="arch"></div><img fetchpriority="high" src="/assets/akhand-avatar.webp" alt="" width="1200" height="1200"></div>
   <div class="intro-row wrap">
     <p>${esc(p.intro)}</p>
     <div class="actions"><a class="pill" href="#projects"><span>Work</span>${arrow}</a>${contactLink}${resumeLink}</div>
   </div>
 </section>`;
-const work = `<section id="projects" class="pad">
+const catalogue = `<section id="projects" class="pad">
   <div class="wrap">
-    <h2 class="reveal">Selected work</h2>
+    <a class="return-work" href="/#android">← Back to my work</a>
+    <h1>Android projects</h1>
     <div class="filters" role="group" aria-label="Filter projects" hidden>
       ${filters.map(([id,title])=>`<button data-filter="${id}" aria-pressed="${id==='all'}" aria-controls="work-list">${title}<sup>${projects.filter(item=>matches(item,id)).length}</sup></button>`).join('')}
     </div>
@@ -108,16 +108,30 @@ const work = `<section id="projects" class="pad">
   </div>
   <div class="peek" aria-hidden="true"><img alt="" width="1600" height="900"><span>View ${arrow}</span></div>
 </section>`;
-const employment = `<section class="pad" id="experience" aria-labelledby="experience-heading">
+const headset = svg('<path d="M3 14v-2a9 9 0 1 1 18 0v4a5 5 0 0 1-5 5h-4"/><rect x="2.5" y="11" width="5" height="7" rx="2"/><rect x="16.5" y="11" width="5" height="7" rx="2"/>');
+const phone = svg('<rect x="5" y="1.8" width="14" height="20.4" rx="3.5"/><path d="M10 5h4M11 19h2M9 10l-2 2 2 2m6-4 2 2-2 2"/>');
+const work = `<section class="pad" id="projects" aria-labelledby="work-heading">
   <div class="wrap">
-    <h2 class="reveal" id="experience-heading">Experience</h2>
-    <div class="job">
-      <div class="reveal">
-        <p class="dates"><time datetime="2025-11">${experience.start}</time> – <time datetime="2026-06">${experience.end}</time></p>
-        <h3>${esc(experience.company).replace('Pvt. Ltd.','Pvt.&nbsp;Ltd.')}</h3>
-        <p class="role">${experience.role}</p>
-      </div>
-      <ol>${experience.tasks.map(([title,body])=>`<li class="reveal"><h4>${esc(title)}</h4><p>${esc(body)}</p></li>`).join('')}</ol>
+    <h2 class="reveal" id="work-heading">My work</h2>
+    <div class="careers">
+      <section id="experience" class="job" aria-labelledby="support-title">
+        <div class="job-intro reveal">
+          <h3 id="support-title">${headset}Customer support</h3>
+          <p class="role">${esc(experience.company)}</p>
+          <p class="dates"><time datetime="2025-11">${experience.start}</time> – <time datetime="2026-06">${experience.end}</time></p>
+        </div>
+        <ol>${experience.tasks.map(([title,body])=>`<li class="reveal"><h4>${esc(title)}</h4><p>${esc(body)}</p></li>`).join('')}</ol>
+        <a class="work-link" href="${resume}" ${external}>Read my résumé ${arrow}</a>
+      </section>
+      <section id="android" class="job" aria-labelledby="android-title">
+        <div class="job-intro reveal">
+          <h3 id="android-title">${phone}Android engineering</h3>
+          <p class="role">Independent projects</p>
+          <p class="dates">Apps, custom ROMs and web demos</p>
+        </div>
+        <ol>${p.highlights.map(([title,body,slug])=>`<li class="reveal"><h4><a href="${route(slug)}">${esc(title)} ${arrow}</a></h4><p>${esc(body)}</p></li>`).join('')}</ol>
+        <a class="work-link" href="/work/">Browse all Android projects ${arrow}</a>
+      </section>
     </div>
   </div>
 </section>`;
@@ -128,7 +142,7 @@ const about = `<section class="pad" id="about">
     <div class="bio">
       <div class="bio-copy">
         ${p.about.map(s=>`<p class="reveal">${esc(s)}</p>`).join('')}
-        <h3 class="reveal">Tech Stack</h3>
+        <h3 class="reveal">Skills</h3>
         <dl>${p.stack.map(([title,items])=>`<div class="reveal"><dt>${esc(title)}</dt><dd>${esc(items)}</dd></div>`).join('')}</dl>
         <a class="pill" href="${resume}" ${external}><span>Resume</span></a>
       </div>
@@ -151,9 +165,11 @@ const contact = `<section class="pad red" id="contact">
 mkdirSync('docs/work',{recursive:true});
 writeFileSync('docs/.nojekyll','');
 writeFileSync('docs/index.html',`${head(p.name+' | '+p.title,p.intro,'/')}
-<link rel="preload" href="/assets/avatar.webp" as="image" media="(min-width:1024px)">
-<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:p.name,url:site,jobTitle:p.title,sameAs:[profile],image:site+'/assets/akhand.jpg'})}</script>
-</head><body id="home">${loader}${header}<main id="main">${hero}${work}${employment}${about}${contact}</main>${end}`);
+<link rel="preload" href="/assets/akhand-avatar.webp" as="image">
+<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:p.name,url:site,jobTitle:p.roles,sameAs:[profile],image:site+'/assets/akhand.jpg'})}</script>
+</head><body id="home">${loader}${header}<main id="main">${hero}${work}${about}${contact}</main>${end}`);
+writeFileSync('docs/work/index.html',`${head('Android projects | '+p.name,'Browse Krystra Music, interactive web demos and custom ROM builds for realme and Redmi phones.','/work/','/assets/roms.webp')}
+</head><body id="home" class="archive">${header}<main id="main">${catalogue}${contact}</main>${end}`);
 
 for (const [index, project] of projects.entries()) {
   const next = projects[(index+1)%projects.length];
@@ -165,7 +181,7 @@ for (const [index, project] of projects.entries()) {
   </head><body id="home" class="case">${header}
   <main id="main" class="pad">
     <div class="wrap">
-      <div class="case-nav"><a href="/#projects">${svg('<path d="M20 12H4m7-7-7 7 7 7"/>')} Back</a><span>${index+1} of ${projects.length}</span></div>
+      <div class="case-nav"><a href="/work/#projects">${svg('<path d="M20 12H4m7-7-7 7 7 7"/>')} Android projects</a><span>${index+1} of ${projects.length}</span></div>
       <section class="overview">
         <p class="eyebrow">${esc(project.type)} · ${project.year || 'Custom ROM'}</p>
         <h1><a href="${project.url}" ${linkAttrs}><span>${esc(project.name)}</span>${arrow}</a></h1>
@@ -191,7 +207,7 @@ for (const [index, project] of projects.entries()) {
   </main>
   <footer class="pad red next"><div class="wrap">
     <a href="${route(next.slug)}">Next Project<strong>${esc(next.name)} ${arrow}</strong></a>
-    <a href="/#projects">Back to All Work</a>
+    <a href="/work/#projects">Back to all projects</a>
   </div></footer>${end}`;
   mkdirSync('docs'+route(project.slug),{recursive:true});
   writeFileSync('docs'+route(project.slug)+'index.html',html.replace(/[ \t]+$/gm,'')+'\n');
@@ -200,7 +216,7 @@ mkdirSync('docs/work/android-roms',{recursive:true});
 writeFileSync('docs/work/android-roms/index.html',`${head('Custom Android ROMs | '+p.name,'Android ROM builds for realme 3 Pro and Redmi Note 10 Pro.','/work/android-roms/','/assets/roms.webp')}
 </head><body id="home" class="case">${header}
 <main id="main" class="pad"><div class="wrap rom-index">
-  <div class="case-nav"><a href="/#projects">← All work</a><span>${roms.length} projects</span></div>
+  <div class="case-nav"><a href="/work/#projects">← All projects</a><span>${roms.length} projects</span></div>
   <h1>Custom Android ROMs</h1>
   <p class="summary">I built nine ROMs for the realme 3 Pro (RMX1851) and four of them for the Redmi Note 10 Pro (sweetin).</p>
   <ul>${roms.map(item=>`<li class="reveal"><a href="${route(item.slug)}"><img width="1600" height="900" src="/assets/${item.image}.webp" alt="${esc(item.alt)}"><h2>${esc(item.name)} ${arrow}</h2><p>${item.devices.map(id=>devices[id]).join(' · ')}</p></a></li>`).join('')}</ul>
@@ -208,4 +224,4 @@ writeFileSync('docs/work/android-roms/index.html',`${head('Custom Android ROMs |
 writeFileSync('docs/404.html',`${head('Page not found | '+p.name,'Return to the portfolio.','/404')}
 <meta name="robots" content="noindex"></head><body class="missing"><main class="pad"><b>404</b><h1>Page not found.</h1><a href="/">Return to home</a></main></body></html>`);
 writeFileSync('docs/robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml\n');
-writeFileSync('docs/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/','/work/android-roms/',...projects.map(item=>route(item.slug))].map(path=>`<url><loc>${site}${path}</loc></url>`).join('')}</urlset>`);
+writeFileSync('docs/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/','/work/','/work/android-roms/',...projects.map(item=>route(item.slug))].map(path=>`<url><loc>${site}${path}</loc></url>`).join('')}</urlset>`);

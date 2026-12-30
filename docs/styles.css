@@ -88,11 +88,11 @@ nav a svg{width:21px;stroke-width:3}
 .hero{position:relative;isolation:isolate;height:clamp(640px,100svh - var(--nav),960px);display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden;--title:64px;--title-top:48px}
 .hero h1{font-size:var(--title);line-height:1.08;text-align:center;margin-top:var(--title-top);max-width:1024px}
 .line,.line>span{display:block}
-.line{overflow:clip;padding:0 .08em 5px}
+.line{overflow:clip;padding:0 .08em .18em;margin-bottom:-.1em}
 .line+.line{padding-block:3px .27em;margin-bottom:-.27em}
-.line em{font-style:normal;position:relative;display:inline-block;color:var(--accent);margin-inline:.07em}
+.line em{font-style:normal;position:relative;display:inline-block;color:var(--accent)}
 .line em svg,.project h3 svg:last-child{width:100%;position:absolute;left:0;bottom:-.19em;height:.21em}
-.line em svg{transform:scaleX(1.04);bottom:-.08em}
+.line em svg{transform:scaleX(1.04);bottom:-.115em}
 .line path,.project h3 svg:last-child path{stroke-dasharray:1}
 .playing .line>span{animation:rise .82s var(--ease) .25s both}
 .playing .line+.line>span{animation-delay:.33s}
@@ -229,17 +229,28 @@ footer p{font-weight:500;color:#fffe}
 .filters button[aria-pressed=true]:after{transform:none}
 .filters:not([hidden])~.projects{margin-top:16px}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#experience{padding-block:80px 64px}
-.job{display:grid;grid-template-columns: .88fr 1.12fr;gap:clamp(40px,6vw,110px);margin-top:56px}
-.job .dates{color:var(--accent);font-weight:700;font-size:18px}
-.job h3{font-size:clamp(31px,3.14vw,46px);line-height:1.08;margin-block:16px;text-wrap:balance;overflow-wrap:anywhere}
-.job .role{color:var(--muted);font-size:clamp(19px,1.65vw,24px);font-weight:500}
-.job ol{counter-reset:task}
-.job li{position:relative;counter-increment:task;padding-left:58px}
-.job li+li{margin-top:32px}
-.job li:before{content:counter(task,decimal-leading-zero);position:absolute;left:0;top:0;color:var(--accent);font:800 26px/1.2 var(--display);letter-spacing:-.035em}
-.job h4{font:750 26px/1.2 var(--display);letter-spacing:-.03em;margin-bottom:.32em}
-.job li p{font-size:20px;line-height:1.6;color:var(--muted)}
+.archive #projects{padding-top:42px}
+.archive h1{font-size:clamp(36px,6vw,64px)}
+.return-work{display:inline-block;font-weight:600;margin-bottom:40px}
+.return-work:hover{color:var(--accent)}
+.careers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(42px,6vw,96px);margin-top:52px}
+.job{display:grid;grid-row:span 6;grid-template-rows:subgrid;scroll-margin-top:32px}
+.job-intro{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);padding-block:28px 8px}
+.job h3{display:flex;align-items:center;gap:.35em;font-size:clamp(29px,3vw,44px);line-height:1.12;letter-spacing:-.04em}
+.job h3 svg{color:var(--accent);width:.95em;stroke-width:1.8}
+.job .role{font-size:clamp(19px,1.6vw,23px);font-weight:650;letter-spacing:-.03em;margin-block:16px 4px}
+.job .dates{color:var(--muted);font-weight:500;font-size:16px}
+.job ol{display:grid;grid-template-rows:subgrid;grid-row:span 4;counter-reset:task}
+.job li{position:relative;counter-increment:task;padding-left:48px}
+.job li:before{content:counter(task,decimal-leading-zero);position:absolute;left:0;top:0;color:var(--accent);font:800 24px/1.2 var(--display);letter-spacing:-.035em}
+.job h4{font:750 24px/1.2 var(--display);letter-spacing:-.03em;margin-bottom:.32em}
+.job li p{font-size:18px;line-height:1.6;color:var(--muted);text-wrap:pretty}
+.job h4 a,.work-link{display:inline-flex;align-items:center;gap:.4em}
+.job h4 svg,.work-link svg{width:.8em;color:var(--accent);transition:transform .24s var(--ease)}
+.job a:hover{color:var(--accent)}
+.job a:hover svg{transform:translate(3px,-3px)}
+.work-link{align-self:end;justify-self:start;font-weight:700;color:var(--accent);font-size:18px;min-height:44px;padding-block:8px;border-bottom:2px solid}
+@supports not (grid-template-rows: subgrid){.job,.job ol{row-gap:28px}}
 .next{padding-block:80px}
 .next .wrap{padding:0;font-size:18px;font-weight:500}
 .next strong{display:flex;margin-top:6px;gap:.2em;font:800 60px/1.08 var(--display);letter-spacing:-.035em}
@@ -282,9 +293,9 @@ footer p{font-weight:500;color:#fffe}
   .project img{display:block;width:100%;border-radius:14px}
 }
 @media(max-width:1023px){
-  .hero{height:auto;min-height:calc(100svh - 96px);justify-content:center;padding-block:40px;--title-top:0px;--title:48px}
-  .portrait-stage{display:none}
-  .intro-row{flex-direction:column;align-items:center;gap:32px;padding:0;margin-top:32px}
+  .hero{height:auto;min-height:calc(100svh - var(--nav));justify-content:center;padding-block:24px 44px;--title-top:0px;--title:48px}
+  .portrait-stage{position:relative;inset:auto;display:block;height:auto;width:min(86vw,clamp(214px,100svh - 470px,410px));max-height:none;margin:24px auto -2%}
+  .intro-row{flex-direction:column;align-items:center;gap:24px;padding:0;margin-top:0}
   .intro-row p{width:100%;max-width:512px;color:var(--muted);text-align:center}
   .actions{font-size:20px;gap:24px}
   .actions .pill{padding:18px 36px}
@@ -299,12 +310,13 @@ footer p{font-weight:500;color:#fffe}
   .case article{padding-block:50px 100px}
 }
 @media(max-width:767px){
-  .job,.rom-index ul{grid-template-columns:1fr;margin-top:36px}
-  #experience{padding-block:52px}
+  .careers,.rom-index ul{grid-template-columns:1fr;margin-top:36px}
+  .careers{row-gap:48px}
+  .job,.job ol{display:grid;grid-template-rows:auto;grid-row:auto;row-gap:24px}
+  .job h3{font-size:clamp(25px,7.1vw,34px)}
   .filters:not([hidden]){gap:6px 22px}
   .job .dates{font-size:16px}
   .job li{padding-left:42px}
-  .job li+li{margin-top:24px}
   .job h4,.job li:before{font-size:22px}
   .job li p{font-size:18px}
   :root{--margin:32px}
@@ -334,9 +346,11 @@ footer p{font-weight:500;color:#fffe}
   .meter p{font-size:14px}
   nav a{font-size:24px;padding-block:8px}
   .quick-links{font-size:14px}
-  .hero{--title:min(12.31vw,48px)}
-  .line em{margin-inline:.035em}
-  .intro-row{margin-top:24px;gap:24px}
+  .hero{--title:min(8.4vw,46px)}
+  .intro-row{gap:24px}
+  .intro-row p{text-wrap:balance}
+  .portrait-stage{margin:22px auto -1.5%}
+  .meter p{font-size:min(3.55vw,16px)}
   .intro-row p{font-size:16px}
   .actions{font-size:18px;gap:20px}
   h2{font-size:36px}

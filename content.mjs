@@ -4,36 +4,45 @@ export const music = 'https://krystra-music-site.vercel.app/';
 export const repository = 'https://github.com/AkhandXSingh/krystra-music-site';
 export const person = {
   name: 'Akhand Pratap Singh',
-  title: 'Full-Stack Android Engineer',
+  title: 'Customer Support & Android Engineering',
+  roles: ['Customer Support Executive','Full-Stack Android Engineer'],
   location: 'Lucknow, India',
   email: 'vasuriya950@gmail.com',
   links: [
-    ['GitHub', 'https://github.com/AkhandXSingh'],
-    ['Krystra Music', music]
+    ['Résumé', '/resume.pdf'],
+    ['GitHub', 'https://github.com/AkhandXSingh']
   ],
-  headline: ['building Android apps', 'that people', 'enjoy', 'using.'],
-  intro: 'I’m Akhand Pratap Singh, a Full-Stack Android Engineer based in Lucknow, India. I build music apps and custom ROMs.',
-  statement: 'I work on both sides of Android, from the system that boots your phone to the music player you open every morning.',
+  headline: [['help', 'customers.'], ['build', 'Android apps.']],
+  intro: 'I’m Akhand Pratap Singh, a Customer Support Executive and Full-Stack Android Engineer based in Lucknow, India.',
+  statement: 'On a support call or in an app, I want people to know what to do next.',
   about: [
-    'I’ve built custom Android ROMs for the Redmi Note 10 Pro and realme 3 Pro. Working with different Android distributions gave me a close look at how the same phone can feel different from one build to the next.',
-    'With Krystra Music, I wanted listeners to hear what the player could do before installing it. So I built a sound studio for the web. Put on headphones and drag a dot around the screen to move the sound around you.'
+    'At Niftel, that meant listening to the customer’s account of a problem, explaining the next step in plain language and following up when another team needed to get involved. I also served as acting team leader.',
+    'With Krystra Music, I had a different version of the same problem. How do you explain spatial audio to someone who hasn’t tried it? I built a browser demo so people can put on headphones and move the sound around themselves.'
   ],
   stack: [
-    ['Android & systems', 'Android · AOSP · Custom ROMs · Audio processing'],
-    ['Web development', 'React · TypeScript · JavaScript · Tailwind CSS · Vite · Web Audio API'],
-    ['Tools & workflow', 'Git · GitHub · GitHub Pages · Vercel']
+    ['Customer support', 'Inbound and outbound calls · Complaint resolution · Customer follow-up'],
+    ['Teamwork', 'Team leadership · Case documentation · Cross-team coordination'],
+    ['Android engineering', 'Android · AOSP · Custom ROMs · Audio processing'],
+    ['Web development', 'React · TypeScript · Web Audio API · GitHub']
   ],
   experience: {
     company: 'Niftel Communications Pvt. Ltd.',
     role: 'Customer Support Executive',
     start: 'November 2025', end: 'June 2026',
     tasks: [
-      ['Customer calls', 'I answered incoming calls and called customers back to resolve complaints and answer questions about products and services.'],
-      ['Issue tracking', 'I recorded what happened on each call, what the customer needed and which follow-ups were still open.'],
-      ['Team coordination', 'When a case needed help from another department, I worked with that team to resolve the issue and followed up with the customer.']
+      ['Acting Team Leader', 'I stepped in to lead the customer support team alongside my work as a Customer Support Executive.'],
+      ['Customer calls', 'I handled inbound and outbound calls, answered product questions and resolved complaints.'],
+      ['Issue tracking', 'I documented each customer’s concern, the action taken and any follow-up still needed.'],
+      ['Team coordination', 'I worked with other departments on open cases and kept customers informed until resolution.']
     ]
   },
-  closing: 'Have an Android project in mind? Let’s talk.'
+  highlights: [
+    ['Krystra Music', 'I built an Android music player for streaming and offline listening, with synced lyrics and an equalizer.', 'krystra-music'],
+    ['Custom Android ROMs', 'I built nine custom ROMs for the realme 3 Pro and four of those for the Redmi Note 10 Pro.', 'android-roms'],
+    ['Sound Studio', 'I made a browser demo that lets listeners move audio around their headphones and adjust the sound.', 'sound-studio'],
+    ['Font Lab', 'I built a live preview for trying fonts and colors on lyric cards and vertical stories.', 'font-lab']
+  ],
+  closing: 'Hiring for customer support or Android engineering? Let’s talk.'
 };
 
 export const projects = [
